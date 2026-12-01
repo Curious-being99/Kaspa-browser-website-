@@ -1,8 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { applySecurityHeaders } from '../lib/securityHeaders';
 
 const REPO_API_BASE = 'https://api.github.com/repos/Curious-being99/Kaspa-browser-';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  applySecurityHeaders(res);
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   const rawPath = req.query?.path;

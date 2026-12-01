@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import fs from 'fs';
+import { applySecurityHeaders } from './lib/securityHeaders';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,6 +18,10 @@ export default defineConfig(() => {
       {
         name: 'api-handler',
         configureServer(server) {
+          server.middlewares.use((_req, res, next) => {
+            applySecurityHeaders(res);
+            next();
+          });
           server.middlewares.use(async (req, res, next) => {
             if (req.url && req.url.startsWith('/api/')) {
               const urlObj = new URL(req.url, 'http://localhost:3000');
@@ -66,6 +71,12 @@ export default defineConfig(() => {
                 }
               }
             }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((_req, res, next) => {
+            applySecurityHeaders(res);
             next();
           });
         }
