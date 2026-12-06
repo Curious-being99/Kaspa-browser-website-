@@ -89,7 +89,7 @@ export default defineConfig(() => {
           id: '/iphone',
           name: 'Kazium Browser',
           short_name: 'Kazium',
-          description: 'Kazium Browser: a privacy-conscious web gateway and installable iPhone web app for the Kazpa ecosystem.',
+          description: 'Kazium Browser: a privacy-conscious web gateway and installable iPhone web app for the Kaspa ecosystem.',
           theme_color: '#0C0D10',
           background_color: '#0C0D10',
           display: 'standalone',
