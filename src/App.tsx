@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import IPhonePwa from './IPhonePwa';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -24,6 +25,7 @@ import {
 import { fetchLiveKaspaStats, LiveKaspaStats } from './services/liveKaspaService';
 
 export default function App() {
+  if (window.location.pathname.replace(/\\/+$/, '') === '/iphone') return <IPhonePwa />;
   const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
   const [repoMeta, setRepoMeta] = useState<GitHubRepoMeta | null>(null);
   const [kaspaStats, setKaspaStats] = useState<LiveKaspaStats | null>(null);
