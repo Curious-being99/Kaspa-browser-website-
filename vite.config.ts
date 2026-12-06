@@ -82,17 +82,18 @@ export default defineConfig(() => {
         }
       },
       VitePWA({
-        registerType: 'autoUpdate',
+        registerType: 'prompt',
+        injectRegister: 'auto',
         includeAssets: ['favicon.ico', 'logo-square.png', 'kaspa-logo.svg'],
         manifest: {
-          id: '/',
-          name: 'Kaspa Browser',
-          short_name: 'KaspaBrowser',
-          description: 'A privacy-first, decentralized Android web browser and Web3 gateway for the Kaspa ecosystem.',
+          id: '/iphone',
+          name: 'Kazium Browser',
+          short_name: 'Kazium',
+          description: 'Kazium Browser: a privacy-conscious web gateway and installable iPhone web app for the Kazpa ecosystem.',
           theme_color: '#0C0D10',
           background_color: '#0C0D10',
           display: 'standalone',
-          start_url: '/',
+          start_url: '/iphone',
           scope: '/',
           icons: [
             {
@@ -117,6 +118,8 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          navigateFallback: 'index.html',
+          cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
