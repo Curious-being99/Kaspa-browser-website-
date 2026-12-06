@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, Compass, ExternalLink, Globe, Home, Plus, Search, ShieldCheck, Smartphone, X } from 'lucide-react';
+import { ArrowRight, Bookmark, Compass, Globe, Plus, Search, ShieldCheck, Smartphone, X } from 'lucide-react';
 
 type Shortcut = { label: string; url: string };
 const shortcuts: Shortcut[] = [
@@ -24,7 +24,6 @@ export default function IPhonePwa() {
   const [saved, setSaved] = useState<Shortcut[]>([]);
   const [showInstall, setShowInstall] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
-  const [canGoBack, setCanGoBack] = useState(false);
   const isStandalone = typeof window !== 'undefined' && (window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
   const currentHost = useMemo(() => window.location.host, []);
 
