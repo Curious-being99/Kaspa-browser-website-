@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Download, 
-  Shield, 
-  Copy, 
-  Check, 
-  ArrowRight,
-  ExternalLink,
+import React, { useState } from 'react';
+import {
+  Download,
+  Shield,
+  Copy,
+  Check,
   ChevronRight
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -55,12 +53,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-32 pb-20 overflow-hidden">
-      {/* Background Media */}
+    <section id="overview" className="relative min-h-[90vh] flex items-center pt-32 pb-20 overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBgImage} 
-          alt="Kaspa BlockDAG Network Visualization"
+        <img
+          src={heroBgImage}
+          alt="Kaspa BlockDAG network visualization"
           className="w-full h-full object-cover opacity-25"
           referrerPolicy="no-referrer"
         />
@@ -70,9 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          
-          {/* Content Left */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -87,12 +82,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.9]">
-              WEB3 BROWSER FOR <br />
-              <span className="text-[#70C7BA]">KASPA BLOCKDAG</span>
+              BROWSE THE WEB. <br />
+              <span className="text-[#70C7BA]">CONNECT TO KASPA.</span>
             </h1>
 
             <p className="text-lg text-gray-400 max-w-xl leading-relaxed">
-              Engineered for speed, privacy, and decentralized connectivity. Kazium is your native gateway to the Kaspa BlockDAG ecosystem.
+              Kazium is an open-source Android browser built with Kotlin and Jetpack Compose. Powered by Kazview's WebView-based browsing architecture, it brings everyday web navigation, privacy controls and Kaspa ecosystem connectivity together.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -106,10 +101,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 ) : (
                   <Download className="w-6 h-6" />
                 )}
-                <span>{isDownloading ? 'Downloading...' : 'Auto Download APK'}</span>
+                <span>{isDownloading ? 'Downloading...' : 'Download for Android'}</span>
               </button>
 
-              <a 
+              <a
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -120,7 +115,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </a>
             </div>
 
-            {/* SHA Verification */}
             {shaDigest && (
               <div className="flex items-center gap-3 text-xs font-mono text-gray-500">
                 <Shield className="w-4 h-4 text-[#70C7BA]" />
@@ -136,8 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             )}
           </motion.div>
 
-          {/* Visual Right (Optional device mockup or stats) */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -151,19 +144,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       <KaspaLogo className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white">Kazium {latestRelease?.tag_name || 'v1.0'}</div>
-                      <div className="text-[10px] text-gray-500 font-mono">Build: {latestRelease?.published_at ? new Date(latestRelease.published_at).toISOString().split('T')[0] : 'DATE UNAVAILABLE'}</div>
+                      <div className="text-sm font-bold text-white">Kazium {latestRelease?.tag_name || 'Android Browser'}</div>
+                      <div className="text-[10px] text-gray-500 font-mono">Release: {latestRelease?.published_at ? new Date(latestRelease.published_at).toISOString().split('T')[0] : 'DATE UNAVAILABLE'}</div>
                     </div>
                   </div>
-                  <div className="px-2 py-1 rounded-md bg-[#70C7BA]/10 text-[#70C7BA] text-[10px] font-bold">{latestRelease ? 'STABLE' : 'UNAVAILABLE'}</div>
+                  <div className="px-2 py-1 rounded-md bg-[#70C7BA]/10 text-[#70C7BA] text-[10px] font-bold">{latestRelease ? (latestRelease.prerelease ? 'PRE-RELEASE' : 'RELEASE AVAILABLE') : 'CHECKING'}</div>
                 </div>
 
                 <div className="space-y-4">
                   {[
-                    { label: 'Network', value: 'BlockDAG' },
-                    { label: 'Security', value: preferredAsset?.digest ? 'SHA-256 Published' : 'Checksum unavailable' },
-                    { label: 'Core', value: 'Kotlin 2.0 Native' },
-                    { label: 'Features', value: 'Si Agent' }
+                    { label: 'Browser UI', value: 'Kotlin + Compose' },
+                    { label: 'Web rendering', value: 'Android WebView' },
+                    { label: 'Ecosystem', value: 'Kaspa connectivity' },
+                    { label: 'Source', value: 'Open source' }
                   ].map((stat, i) => (
                     <div key={i} className="flex items-center justify-between text-sm">
                       <span className="text-gray-500">{stat.label}</span>
@@ -173,10 +166,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-white/5">
-                  <div className="text-[10px] text-gray-500 uppercase tracking-widest mb-3">Release Status</div>
+                  <div className="text-[10px] text-gray-500 uppercase tracking-widest mb-3">Official GitHub Release Feed</div>
                   <div className="space-y-2">
                     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                      <motion.div 
+                      <motion.div
                         initial={{ width: '0%' }}
                         animate={{ width: '100%' }}
                         transition={{ duration: 10, repeat: Infinity }}
@@ -184,18 +177,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       />
                     </div>
                     <div className="flex justify-between text-[8px] font-mono text-[#70C7BA]/60">
-                      <span>OFFICIAL RELEASE FEED</span>
-                      <span>{latestRelease ? 'AVAILABLE' : 'CHECKING'}</span>
+                      <span>RELEASE CHECK</span>
+                      <span>{latestRelease ? 'RELEASE FOUND' : 'CHECKING'}</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            
-            {/* Glowing background behind card */}
             <div className="absolute inset-0 bg-[#70C7BA] blur-[120px] opacity-10 rounded-full" />
           </motion.div>
-
         </div>
       </div>
     </section>
