@@ -7,105 +7,125 @@ export const GITHUB_API_BASE = '/api/github';
 export const FEATURES: FeatureItem[] = [
   {
     id: 'kazview-hybrid-browser',
-    title: 'Kazview Hybrid Browser Engine',
+    title: 'Kazview Hybrid Browser Core',
     badge: 'Browser Core',
     iconName: 'Globe',
     category: 'core',
-    description: 'A native Android browser experience built around Android System WebView, Jetpack WebKit and Custom Tabs integration.',
+    description: 'A native Android browser experience built around Chromium-powered Android System WebView, Jetpack WebKit and Android Custom Tabs.',
     highlights: [
-      'Everyday web navigation with tabs and session controls',
-      'Desktop-site mode and responsive browser interface',
-      'WebView-based website rendering',
-      'Custom handling for supported Kaspa-related URL schemes'
+      'Multi-tab browsing with standard and isolated Stealth sessions',
+      'Desktop-site mode, reader mode, page translation and PWA shortcuts',
+      'Background-tab freezing and bounded tab-state preservation',
+      'WebAuthn/passkey support where permitted by the installed WebView'
     ],
     techDetail: 'Kotlin + Android System WebView + Jetpack WebKit'
   },
   {
     id: 'privacy-security-controls',
-    title: 'Privacy & Security Controls',
-    badge: 'Privacy',
+    title: 'Privacy & Credential Security',
+    badge: 'Security',
     iconName: 'ShieldCheck',
     category: 'privacy',
-    description: 'Browser-level tools designed to give users more control over site data, tracking and sensitive local information.',
+    description: 'Browser hardening, tracker filtering and protected credential handling, with clear boundaries around network privacy.',
     highlights: [
-      'Tracker and advertising request protection',
-      'Cookie, cache and site-data management',
-      'Encrypted DNS-over-HTTPS support',
-      'Password and passkey vault integration with Android security features'
+      'Tracker/ad filtering for supported subresource and ServiceWorker requests',
+      'Isolated Stealth profile and site-data controls',
+      'Android Keystore-backed AES-256-GCM password vault and origin-verified autofill',
+      'Strict WebView settings, HTTPS intent validation and SSL error rejection'
     ],
-    techDetail: 'Android platform security + browser privacy controls'
+    techDetail: 'Android Keystore + WebView security APIs'
   },
   {
     id: 'kaspa-web3-integration',
-    title: 'Kaspa Ecosystem Integration',
+    title: 'Kaspa, Web3 & Decentralized Names',
     badge: 'Kaspa',
     iconName: 'Cpu',
     category: 'blockchain',
-    description: 'A browser designed to make Kaspa tools and decentralized applications easier to access from Android.',
+    description: 'Native Kaspa wallet and dApp workflows alongside supported decentralized naming and token tools.',
     highlights: [
-      'Kaspa wallet functionality and dApp connectivity',
-      'Kaspa-aware links and supported URI handling',
-      'Access to Kaspa ecosystem resources from the browser',
-      'Open-source development with publicly reviewable code'
+      'On-device wallet and explicit transaction/dApp approval flows',
+      'KRC-20 and KCC-20 ecosystem tooling',
+      'Supported .kas, .hns, .eth and ipfs:// resolution',
+      'Kaspa ecosystem hubs and signal-focused development notifications'
     ],
-    techDetail: 'Kaspa ecosystem connectivity'
+    techDetail: 'Kaspa wallet services + protocol resolvers'
   },
   {
     id: 'networking-research',
-    title: 'Networking & Decentralized Research',
-    badge: 'In Development',
+    title: 'Peer Discovery & Network Research',
+    badge: 'Experimental',
     iconName: 'Radar',
     category: 'network',
-    description: 'Ongoing work exploring peer discovery, local networking and more resilient ways for browser clients to connect.',
+    description: 'Local discovery and relay components are available as separate capabilities, but are not a browser-wide anonymity or decentralized transport layer.',
     highlights: [
-      'Peer-discovery and local-network experiments',
-      'Research into lightweight on-device network services',
-      'Optional Rust-based search and browser-state components',
-      'Experimental capabilities are clearly separated from stable browsing'
+      'LAN/NSD discovery and Bluetooth Mesh Radar',
+      'Local node manager and configurable endpoint reachability checks',
+      'Relay-scoped encrypted DNS; ordinary page navigation still uses Android DNS',
+      'Local relays do not hide the device public IP without a configured upstream proxy'
     ],
-    techDetail: 'Experimental networking and Rust components'
+    techDetail: 'Local networking components; scope varies by feature'
+  },
+  {
+    id: 'blood-ui-migration',
+    title: 'Blood Browser UI Migration',
+    badge: 'In Development',
+    iconName: 'Layers',
+    category: 'core',
+    description: 'An incremental effort to bring Blood-based browser chrome into Kazium without replacing the proven Android website renderer.',
+    highlights: [
+      'Blood UI integration is being developed behind a controlled rollout',
+      'Android System WebView remains responsible for website rendering',
+      'Existing Kotlin browser UI remains the fallback during migration',
+      'Wallet implementation and desktop-site behavior remain separate'
+    ],
+    techDetail: 'Progressive Blood UI integration; not a renderer replacement'
   }
 ];
 
 export const TECH_SPECS = [
-  { label: 'Platform', value: 'Native Android application' },
-  { label: 'Primary language', value: 'Kotlin' },
-  { label: 'UI framework', value: 'Jetpack Compose (Material 3)' },
-  { label: 'Website rendering', value: 'Android System WebView' },
-  { label: 'Browser integration', value: 'Jetpack WebKit + Custom Tabs' },
-  { label: 'Local data', value: 'AndroidX Room / SQLite' },
-  { label: 'Networking', value: 'OkHttp; Cronet integration' },
-  { label: 'Security', value: 'Android Keystore; SHA-256 verification' },
+  { label: 'Platform', value: 'Android (API 24–36)' },
+  { label: 'Native UI', value: 'Kotlin + Jetpack Compose (Material 3)' },
+  { label: 'Browser core', value: 'Kazview orchestration layer' },
+  { label: 'Website rendering', value: 'Android System WebView (Chromium/Blink)' },
+  { label: 'Browser APIs', value: 'Jetpack WebKit + Android Custom Tabs' },
+  { label: 'Networking', value: 'OkHttp + Cronet integration' },
+  { label: 'Local persistence', value: 'AndroidX Room / SQLite' },
+  { label: 'Credential security', value: 'Android Keystore AES-256-GCM' },
+  { label: 'Native extensions', value: 'Optional Rust JNI search crates' },
   { label: 'License', value: 'Apache License 2.0' }
 ];
 
 export const FAQS = [
   {
     q: 'What is Kazium?',
-    a: 'Kazium is an open-source Android web browser built with Kotlin and Jetpack Compose. It combines familiar web browsing with privacy controls and features for accessing the Kaspa ecosystem.'
-  },
-  {
-    q: 'Does Kazium use Kaspa as its website rendering engine?',
-    a: 'No. Websites are rendered using Android System WebView. Kaspa integration provides wallet, dApp and ecosystem connectivity; it does not replace the browser rendering engine.'
+    a: 'Kazium is an open-source Android browser and Kaspa Web3 gateway built with Kotlin and Jetpack Compose. It combines a full web browsing experience with privacy controls, credential security and Kaspa ecosystem features.'
   },
   {
     q: 'What is Kazview?',
-    a: 'Kazview is the browser integration layer used by Kazium. It coordinates Android System WebView with Android browser APIs such as Jetpack WebKit and Custom Tabs.'
+    a: 'Kazview is Kazium’s browser-core coordinator. It builds on Android System WebView (Chromium/Blink), Jetpack WebKit and Android Custom Tabs, adding renderer warmup, browser configuration, tab lifecycle management, privacy controls and passkey handoff.'
   },
   {
-    q: 'Does Kazium support decentralized networking?',
-    a: 'Kazium is exploring peer discovery and local-network capabilities. These experimental features are under development and should not be confused with a fully decentralized replacement for the public web.'
+    q: 'Does Kazium use Kaspa as its website rendering engine?',
+    a: 'No. Ordinary websites are rendered by Android System WebView. Kaspa integration provides wallet, dApp, token and decentralized-name capabilities; it does not replace the web rendering engine.'
   },
   {
-    q: 'How do I download the latest Android release?',
-    a: 'Use the download control on this website. It checks the official GitHub Releases feed and offers the signed APK asset when that exact asset is available. Otherwise, it opens the official releases page.'
+    q: 'What is the Blood browser integration?',
+    a: 'Blood is being integrated progressively as a browser UI layer. This work does not replace Android System WebView as the website renderer. The existing Kotlin browser UI remains the fallback while the integration is developed and verified.'
   },
   {
-    q: 'How can I verify the APK?',
-    a: 'When a SHA-256 digest is published for the release asset, the website displays it so you can compare it with the downloaded file. Always download releases from the official repository.'
+    q: 'Does Kazium encrypt all browser DNS traffic or hide my IP address?',
+    a: 'No. The current encrypted DNS resolver is scoped to local relay components; normal browser page navigation still uses Android’s DNS path. Local relay components do not hide the device public IP by themselves. Android Private DNS can be enabled in system settings for phone-wide DNS encryption.'
+  },
+  {
+    q: 'Which privacy and credential protections are included?',
+    a: 'Kazium includes supported tracker and advertising request filtering, isolated Stealth browsing profiles, site-data controls, and an Android Keystore-backed credential vault with origin-verified autofill. Website behavior and passkey availability can also depend on the installed Android System WebView and site policy.'
+  },
+  {
+    q: 'How do I download and verify Kazium?',
+    a: 'Use the download control to check the official GitHub Releases feed. The website offers the expected signed APK asset when it is available and displays its SHA-256 digest when the release publishes one. If the asset is unavailable, it opens the official releases page.'
   },
   {
     q: 'Is Kazium open source?',
-    a: 'Yes. Kazium is published under the Apache License 2.0. You can inspect the application source code, build configuration and release history in the official GitHub repository.'
+    a: 'Yes. Kazium is published under the Apache License 2.0. You can inspect the Android application source, build configuration and release history in the official GitHub repository.'
   }
 ];
