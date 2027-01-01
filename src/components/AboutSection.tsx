@@ -98,7 +98,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ latestRelease }) => 
               <div className="p-4 rounded-xl bg-[#14161C] border border-[#282C37] hover:border-[#70C7BA]/40 transition-colors">
                 <div className="w-8 h-8 rounded-lg bg-[#0C0D10] border border-[#282C37] flex items-center justify-center text-[#70C7BA] mb-2.5"><Lock className="w-4 h-4" /></div>
                 <h4 className="text-sm font-bold text-white mb-1">Privacy &amp; Local Security</h4>
-                <p className="text-xs text-gray-400 leading-relaxed">Site-data controls, encrypted DNS support, tracker protection and Android-backed credential features.</p>
+                <p className="text-xs text-gray-400 leading-relaxed">Site-data controls, tracker filtering and Android-backed credential features. Encrypted DNS is currently scoped to local relay lookups; ordinary browser navigation uses Android DNS.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#14161C] border border-[#282C37] hover:border-[#70C7BA]/40 transition-colors">
