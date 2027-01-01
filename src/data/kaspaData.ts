@@ -56,7 +56,7 @@ export const FEATURES: FeatureItem[] = [
     badge: 'Experimental',
     iconName: 'Radar',
     category: 'network',
-    description: 'Local discovery and relay components are available as separate capabilities, but are not a browser-wide anonymity or decentralized transport layer.',
+    description: 'Local discovery and relay components are separate capabilities, not a browser-wide anonymity or decentralized transport layer. Normal browser navigation uses Android DNS; relay-scoped DoH does not encrypt all page-navigation DNS.',
     highlights: [
       'LAN/NSD discovery and Bluetooth Mesh Radar',
       'Local node manager and configurable endpoint reachability checks',
