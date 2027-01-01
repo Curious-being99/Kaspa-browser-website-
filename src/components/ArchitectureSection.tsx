@@ -24,6 +24,9 @@ export const ArchitectureSection: React.FC = () => {
           <p className="text-sm sm:text-base text-gray-400">
             Kazium keeps the Android browser interface native while using the platform's web rendering stack for compatibility with the websites people already use.
           </p>
+          <p className="text-xs text-gray-500 max-w-3xl mx-auto">
+            Current Android configuration: minSdk 24, targetSdk 36. Blood is an experimental browser-interface integration and is not a replacement for the Android System WebView renderer. WebView remains the production page renderer while Blood build, host integration and device validation are incomplete.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
